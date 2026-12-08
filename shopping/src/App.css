@@ -1,0 +1,82 @@
+.cua-hang {
+  padding: 32px 24px 40px;
+  text-align: left;
+}
+
+.cua-hang h1 {
+  text-align: center;
+  font-size: 40px;
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+
+.huong-dan {
+  text-align: center;
+  margin: 0 0 24px;
+  line-height: 1.5;
+}
+
+.thanh-tong {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.nut-tong-tien {
+  font-size: 18px;
+  font-weight: 600;
+  padding: 12px 20px;
+  border-radius: 8px;
+  border: 2px solid var(--accent);
+  background: var(--accent-bg);
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.nut-dat-lai {
+  font-size: 16px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  cursor: pointer;
+}
+
+.nut-dat-lai:hover {
+  border-color: var(--accent);
+}
+
+.danh-sach {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.card:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.card p {
+  margin: 6px 0;
+}
+
+.chan-trang {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--text-h);
+}

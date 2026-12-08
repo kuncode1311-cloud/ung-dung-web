@@ -1,0 +1,194 @@
+@property --led-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root {
+  /* Giao diện tối Cyber tương phản cao — giữ chữ luôn sắc nét, dễ đọc */
+  --text: #dce4f2;
+  --text-muted: #b8c4dc;
+  --text-h: #ffffff;
+  --bg: #070913;
+  --bg-elevated: rgba(13, 17, 34, 0.92);
+  --bg-card-hover: #171e3a;
+  --surface-solid: #10152b;
+  --surface-solid-hover: #182042;
+  --counter-fill-1: #1f1642;
+  --counter-fill-2: #0f293d;
+  --row-bg: #121830;
+  --border: rgba(148, 163, 184, 0.26);
+  --code-bg: #151c38;
+  --accent: #c084fc;
+  --accent-cyan: #22d3ee;
+  --accent-pink: #fb7185;
+  --accent-gold: #fbbf24;
+  --accent-emerald: #34d399;
+  --accent-bg: #231845;
+  --accent-border: rgba(192, 132, 252, 0.65);
+  --social-bg: #121830;
+  --spotlight-color: rgba(139, 92, 246, 0.12);
+  --shadow:
+    0 14px 32px -6px rgba(0, 0, 0, 0.6),
+    0 0 24px -4px rgba(168, 85, 247, 0.28);
+
+  /* Dải màu cầu vồng độ sáng cao cho nền tối */
+  --rainbow-1: #67e8f9;
+  --rainbow-2: #93c5fd;
+  --rainbow-3: #d8b4fe;
+  --rainbow-4: #f9a8d4;
+  --rainbow-5: #fda4af;
+  --rainbow-6: #fde047;
+  --rainbow-7: #6ee7b7;
+
+  --sans: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Be Vietnam Pro', 'Space Grotesk', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  font: 17px/160% var(--sans);
+  letter-spacing: 0.1px;
+  color-scheme: dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+/* Giao diện sáng Crystal tương phản cao — tông màu đậm rõ trên nền trắng */
+[data-theme='light'] {
+  --text: #1e293b;
+  --text-muted: #475569;
+  --text-h: #090d16;
+  --bg: #f8fafc;
+  --bg-elevated: rgba(255, 255, 255, 0.96);
+  --bg-card-hover: #ffffff;
+  --surface-solid: #ffffff;
+  --surface-solid-hover: #f5f3ff;
+  --counter-fill-1: #f3e8ff;
+  --counter-fill-2: #e0f2fe;
+  --row-bg: #ffffff;
+  --border: #cbd5e1;
+  --code-bg: #eef2ff;
+  --accent: #6d28d9;
+  --accent-cyan: #0284c7;
+  --accent-pink: #e11d48;
+  --accent-gold: #b45309;
+  --accent-emerald: #047857;
+  --accent-bg: #ede9fe;
+  --accent-border: #7c3aed;
+  --social-bg: #ffffff;
+  --spotlight-color: rgba(124, 58, 237, 0.08);
+  --shadow:
+    0 12px 28px -6px rgba(15, 23, 42, 0.12),
+    0 4px 12px -2px rgba(124, 58, 237, 0.12);
+
+  /* Dải màu cầu vồng tông đậm giúp chữ rõ nét trên nền sáng */
+  --rainbow-1: #0369a1;
+  --rainbow-2: #1d4ed8;
+  --rainbow-3: #6d28d9;
+  --rainbow-4: #be185d;
+  --rainbow-5: #dc2626;
+  --rainbow-6: #b45309;
+  --rainbow-7: #047857;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  overflow-x: hidden;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Nền phát sáng cố định trên layer GPU riêng (thay cho background-attachment: fixed
+   vốn ép trình duyệt vẽ lại toàn màn hình mỗi khung hình cuộn). */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 15% 15%, rgba(168, 85, 247, 0.1), transparent 38%),
+    radial-gradient(circle at 85% 20%, rgba(34, 211, 238, 0.08), transparent 36%),
+    radial-gradient(circle at 50% 85%, rgba(244, 63, 94, 0.08), transparent 42%);
+  transform: translateZ(0);
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--heading);
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: 60px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.32;
+  margin: 12px 0 14px;
+  @media (max-width: 1024px) {
+    font-size: 40px;
+    margin: 10px 0 12px;
+  }
+}
+
+h2 {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 130%;
+  letter-spacing: -0.2px;
+  margin: 0 0 6px;
+  @media (max-width: 1024px) {
+    font-size: 20px;
+  }
+}
+
+p {
+  margin: 0;
+}
+
+code {
+  font-family: var(--mono);
+  display: inline-flex;
+  align-items: center;
+  border-radius: 6px;
+  color: var(--text-h);
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 135%;
+  padding: 3px 10px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+}
+
+@keyframes led-spin {
+  to {
+    --led-angle: 360deg;
+  }
+}
